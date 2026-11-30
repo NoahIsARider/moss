@@ -14,12 +14,40 @@ import { BackgroundPicker } from "../components/ui/Backgrounds";
 import { CodeExplorer } from "../components/code/CodeExplorer";
 import { asset } from "../lib/assets";
 import { demoFeed, demoRepos, demoThreads, demoChat } from "./data";
+import { skinById, type SkinId } from "../lib/skins";
 import type { FeedItem } from "../lib/types";
 const site = {
   title: "moss",
   repositoryUrl: "https://github.com/NoahIsARider/moss",
 };
-export function DemoPage({ route }: { route: string }) {
+export function DemoPage({
+  route,
+  skin = "everyday",
+}: {
+  route: string;
+  skin?: SkinId;
+}) {
+  const theme = skinById(skin);
+  return (
+    <div className={"skin " + theme.className}>
+      {skin === "everyday" && route === "" && (
+        <p className="skin-invite">
+          <span>June at moss</span>
+          <Link href="/pride">Step into the neon room →</Link>
+        </p>
+      )}
+      {skin === "pride" && (
+        <p className="skin-invite">
+          <span>{theme.name}</span>
+          <span className="skin-invite-note">{theme.tagline}</span>
+          <Link href="/">Back to the everyday shell →</Link>
+        </p>
+      )}
+      <DemoPageBody route={route} />
+    </div>
+  );
+}
+function DemoPageBody({ route }: { route: string }) {
   const [posts, setPosts] = useState<FeedItem[]>([]);
   const [message, setMessage] = useState("");
   const [chat, setChat] = useState(demoChat);

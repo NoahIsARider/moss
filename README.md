@@ -76,6 +76,28 @@ The visual system follows the approved home, Code and social design proposals: w
 
 Visit `/appearance` to choose Rooftop evenings, Around the corner, The long way home or One more stop. Set NEXT_PUBLIC_MOSS_BACKGROUND to `rooftop`, `plaza`, `riverside` or `nightmarket` before building for the instance default. Visitor choices stay in browser storage. Visit `/avatars` while signed in to save one of thirty-two portraits. Fonts and final images are all served locally.
 
+## Skins
+
+A skin is a wrapper class plus a palette. It is the whole mechanism: no
+component asks which skin is on.
+
+- `lib/skins.ts` indexes the skins (everyday, and June's neon room).
+- `app/globals.css` holds the token override per skin, the surfaces that
+  hard-code white, and the scene and portrait assets as CSS variables
+  (`--avatar-sheet-0..3`), so `Avatar` resolves the right sheet without a prop.
+- A route that changes the paper renders one scoped `<style>` for `html` and
+  `body`, which applies on first paint with no client-side toggle.
+
+The June skin switches the warm ivory palette for a neon one, swaps in twenty
+four pride portraits and two new scenes, and is reachable at `/pride/` in the
+showcase. The everyday skin stays the default; the home page carries one slim
+strip linking to the preview, and the preview links back.
+
+The source art is sliced by `tools/build-pride-assets.py`: it finds each disc
+in the artist's portrait sheets (ignoring the sparkles drawn outside them),
+crops square, masks the circle at 4x and re-packs the sprites in the 4x2
+geometry the avatar component expects.
+
 ## GitHub Pages showcase
 
 `demo/` is an independent static Next.js app. It reuses presentation components, but has its own explicit example content and no imports from the production store, auth or integration config. The demo build never copies `.env`, `.data` or uploads. Example people, repositories and counts are clearly labeled. Posting/chat previews and preferences are browser-only; the public site does not pretend to provide a backend.

@@ -31,6 +31,12 @@
   --love: #a13e35;
   --code-bg: #f0f2eb;
   --field: #a4b4a5;
+  /* Portrait sprite sheets live in CSS so a skin can swap the whole set
+     without a component knowing which faces it is showing. */
+  --avatar-sheet-0: url("/assets/img/default-avatars.webp");
+  --avatar-sheet-1: url("/assets/img/default-avatars-2.webp");
+  --avatar-sheet-2: url("/assets/img/default-avatars-3.webp");
+  --avatar-sheet-3: url("/assets/img/default-avatars-4.webp");
 }
 * {
   box-sizing: border-box;
@@ -1855,4 +1861,245 @@ code {
 .file-picker:focus-within {
   outline: 3px solid #bb8b39;
   outline-offset: 3px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Skins
+
+   A skin is a wrapper class on the shell plus, when it changes the paper,
+   a one-line <style> on the route that turns the page itself dark (see
+   demo/app/[[...slug]]/page.tsx). Everything else is token work: re-point
+   the palette, then restyle the handful of surfaces that hard-code a light
+   colour. Adding another skin means another block here, not another build.
+   ══════════════════════════════════════════════════════════════════════ */
+
+.skin-pride {
+  color-scheme: dark;
+  --base: #140a22;
+  --surface: #1d1030;
+  --overlay: #2a1744;
+  --text: #f8edff;
+  --subtle: #bda6d8;
+  --moss: #ff5ad8;
+  --iris: #57f2ff;
+  --line: rgba(206, 160, 255, 0.2);
+  --love: #ff7aa8;
+  --code-bg: #0e0718;
+  --field: #7a55a3;
+  /* 24 pride portraits in three sheets; the fourth slot repeats the third so
+     any handle that hashes past 24 still lands on a face. */
+  --avatar-sheet-0: url("/assets/img/pride-avatars.webp");
+  --avatar-sheet-1: url("/assets/img/pride-avatars-2.webp");
+  --avatar-sheet-2: url("/assets/img/pride-avatars-3.webp");
+  --avatar-sheet-3: url("/assets/img/pride-avatars-3.webp");
+  position: relative;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(1100px 520px at 8% -12%, rgba(255, 90, 216, 0.24), transparent 62%),
+    radial-gradient(900px 460px at 92% 2%, rgba(87, 242, 255, 0.18), transparent 60%),
+    radial-gradient(760px 620px at 50% 118%, rgba(150, 92, 255, 0.2), transparent 66%),
+    var(--base);
+}
+/* The one place the palette is literal: a rainbow hairline across the top. */
+.skin-pride::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #ff3d81, #ff9a3d, #ffe14d, #4dff8f, #4dc9ff, #a06bff, #ff3d81
+  );
+  z-index: 6;
+}
+.skin-pride .site-header,
+.skin-pride .top-nav,
+.skin-pride .side-nav,
+.skin-pride .site-footer,
+.skin-pride .site-footer > div {
+  background: transparent;
+}
+.skin-pride .site-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+.skin-pride .top-nav,
+.skin-pride .side-nav,
+.skin-pride .site-footer {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.skin-pride .top-nav a,
+.skin-pride .side-nav > a:not(.brand),
+.skin-pride .site-footer a {
+  color: var(--subtle);
+}
+.skin-pride .top-nav a:hover,
+.skin-pride .side-nav > a:not(.brand):hover,
+.skin-pride .site-footer a:hover {
+  color: var(--iris);
+}
+.skin-pride .top-nav a[aria-current="page"],
+.skin-pride .side-nav > a[aria-current="page"] {
+  color: var(--text);
+}
+.skin-pride .top-nav a[aria-current="page"]:after {
+  background: linear-gradient(90deg, #ff5ad8, #57f2ff);
+}
+
+/* The leaf mark is dark green on transparent and the header multiplies it, so
+   on paper it darkens and on night it would vanish. Light it up instead. */
+.skin-pride .brand img {
+  mix-blend-mode: normal;
+  filter: brightness(2.9) saturate(1.6) drop-shadow(0 0 14px rgba(87, 242, 255, 0.5));
+}
+
+.skin-pride .button,
+.skin-pride button[type="submit"] {
+  background: linear-gradient(120deg, #ff3d9a, #ff5ad8 46%, #a06bff);
+  border-color: transparent;
+  color: #16051f;
+  box-shadow:
+    0 12px 34px rgba(255, 61, 154, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.skin-pride .button:hover,
+.skin-pride button[type="submit"]:hover {
+  background: linear-gradient(120deg, #ff5ad8, #a06bff);
+}
+.skin-pride .button.secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(87, 242, 255, 0.45);
+  color: var(--iris);
+  box-shadow: none;
+}
+.skin-pride .side-nav .compose-link {
+  color: #16051f;
+}
+
+/* HomeHero sets the scene inline, so the skin has to outrank an inline style. */
+.skin-pride .home-hero {
+  background-image: url("/assets/img/background-pride-rooftop.webp") !important;
+  border-bottom: 1px solid var(--line);
+  box-shadow:
+    inset 0 -140px 160px -80px rgba(10, 3, 20, 0.95),
+    inset 0 0 110px rgba(10, 3, 20, 0.6);
+}
+.skin-pride .hero-note {
+  background: rgba(16, 7, 28, 0.74);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(9px);
+}
+.skin-pride .hero-note h1 {
+  color: #fff;
+  text-shadow: 0 0 32px rgba(255, 90, 216, 0.5);
+}
+.skin-pride .hero-note p {
+  color: #e9d8ff;
+}
+.skin-pride .change-scene {
+  background: rgba(16, 7, 28, 0.7);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text);
+}
+
+/* Every surface that hard-codes white. Keep this list next to the grep that
+   finds them: grep -n "background: white" app/globals.css */
+.skin-pride .content-panel,
+.skin-pride .forge-results,
+.skin-pride .chat-log,
+.skin-pride .background-choice,
+.skin-pride .people-search,
+.skin-pride .file-picker,
+.skin-pride .feed-tabs button,
+.skin-pride .repo-controls select,
+.skin-pride .mint-form select {
+  background: linear-gradient(180deg, rgba(40, 22, 64, 0.9), rgba(21, 11, 35, 0.94));
+  border-color: var(--line);
+  color: var(--text);
+}
+.skin-pride .content-panel {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.skin-pride .feed-tabs button[aria-selected="true"],
+.skin-pride .feed-tabs button.selected {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+.skin-pride .notice.error {
+  background: rgba(255, 61, 129, 0.16);
+  color: #ffd0e2;
+}
+.skin-pride input,
+.skin-pride textarea,
+.skin-pride select {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--text);
+}
+.skin-pride input::placeholder,
+.skin-pride textarea::placeholder {
+  color: rgba(248, 237, 255, 0.45);
+}
+.skin-pride ::selection {
+  background: rgba(255, 90, 216, 0.4);
+  color: #fff;
+}
+.skin-pride .demo-banner {
+  background: rgba(255, 90, 216, 0.14);
+  border-bottom: 1px solid rgba(255, 90, 216, 0.36);
+  color: #ffd9f3;
+}
+.skin-pride .demo-banner a {
+  color: var(--iris);
+}
+.skin-pride .eyebrow {
+  color: var(--iris);
+}
+
+/* The entrance strip: how a visitor finds the seasonal skin, and how they get
+   back. Deliberately small — the everyday shell stays the default. */
+.skin-invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 9px 20px;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  color: var(--subtle);
+  background: var(--overlay);
+  border-bottom: 1px solid var(--line);
+}
+.skin-invite > span:first-child {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 11px;
+  color: var(--moss);
+}
+.skin-invite-note {
+  color: var(--subtle);
+}
+.skin-invite a {
+  font-weight: 700;
+  color: var(--moss);
+}
+.skin-pride .skin-invite {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 61, 129, 0.16),
+    rgba(160, 107, 255, 0.16)
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f0dcff;
+}
+.skin-pride .skin-invite > span:first-child {
+  color: var(--iris);
+}
+.skin-pride .skin-invite a {
+  color: var(--iris);
 }

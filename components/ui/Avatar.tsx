@@ -1,6 +1,6 @@
-import { AVATAR_COUNT, avatarSheets } from "@/lib/avatars";
+import { AVATAR_COUNT } from "@/lib/avatars";
 import type { CSSProperties } from "react";
-import { asset, avatarIndex } from "@/lib/assets";
+import { avatarIndex } from "@/lib/assets";
 export function Avatar({
   handle,
   index,
@@ -36,7 +36,9 @@ export function Avatar({
         {
           width: size,
           height: size,
-          backgroundImage: `url("${asset(avatarSheets[Math.floor(n / 8)])}")`,
+          // The sheet comes from CSS so a skin can swap the whole portrait
+          // set without touching a single component. See app/globals.css.
+          backgroundImage: `var(--avatar-sheet-${Math.floor(n / 8)})`,
           backgroundPosition: `${((n % 4) * 100) / 3}% ${Math.floor((n % 8) / 4) * 100}%`,
         } as CSSProperties
       }

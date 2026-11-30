@@ -23,6 +23,11 @@ for (const file of [
   "background-plaza.webp",
   "background-riverside.webp",
   "background-nightmarket.webp",
+  "background-pride-rooftop.webp",
+  "background-pride-riverside.webp",
+  "pride-avatars.webp",
+  "pride-avatars-2.webp",
+  "pride-avatars-3.webp",
   "neighborhood.webp",
 ])
   await fs.copyFile(
