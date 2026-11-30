@@ -88,6 +88,39 @@ node scripts/serve-demo.mjs
 
 The output is `demo/out/`. PAGES_BASE_PATH defaults to `/moss`; set it to your repository path (or an empty string for a root-domain site). The workflow in `.github/workflows/pages.yml` deploys the showcase on pushes to main. Enable GitHub Pages with the GitHub Actions source in repository settings. It does not deploy the server application.
 
+## The plugin shelf
+
+The shell is a microkernel. Its core serves accounts, pages and federation, and everything else is a plugin that declares what it owns.
+
+```
+lib/plugins/
+├── contract.ts        # the shape a plugin must have
+├── registry.ts        # register, validate, query — the core knows only this
+├── shell.ts           # the shell's own links and routes
+├── manifests/
+│   ├── timeline.ts    # /timeline, /feed.xml, /post/[id]
+│   ├── forge.ts       # /code
+│   ├── chat.ts        # /chat and its API routes
+│   └── commons.ts     # /community and the compose action
+└── index.ts           # composition root: the only file that names a plugin
+```
+
+A manifest is data. It lists the routes it owns, the links it puts in the shelf, the script level of its page, and optionally a compose action. Registration validates that every link sits on a route the plugin actually owns, so a manifest cannot advertise a page that does not exist.
+
+Nothing in the core names a plugin. The navigation, the sidebar service list, `/api/plugins` and the NodeInfo metadata all read the registry, which means:
+
+- Adding a service: write one manifest, add one line to `lib/plugins/index.ts`. No edits to navigation, to the service list or to the plugin API.
+- Removing one: delete the line. The shell keeps working, the nav loses the entry, `/api/plugins` reports the plugin as unknown rather than broken.
+- Switching one off: `MOSS_PLUGINS=timeline,commons` removes the other entries from the shelf and reports `enabled: false` for them. A plugin never needs to know another plugin exists.
+
+```
+Style: microkernel — a fixed core with an open shelf of plugins.
+Drivers: services come and go per instance, while the shell, account and federation must not.
+Given up: cross-plugin composition (a plugin cannot render inside another) and per-plugin data isolation, since all plugins share one store.
+Boundaries: only lib/plugins/index.ts names a plugin; the core imports the contract and the registry, never a manifest.
+Re-evaluate if: plugins need separate data stores or independent deployment.
+```
+
 ## Validation
 
 ```sh

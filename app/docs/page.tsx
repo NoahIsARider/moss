@@ -77,9 +77,11 @@ npm run dev`}</pre>
             These are the plugins that ship with the template. Switch them with
             MOSS_PLUGINS=timeline,forge,chat,commons. The sidebar, the home page
             and
-            <Link href="/api/plugins">the manifest</Link> follow that list, and
-            new plugins register in
-            <code>lib/plugins.ts</code>.
+            <Link href="/api/plugins">the manifest</Link> follow that list.
+            Adding a service means writing one manifest in
+            <code>lib/plugins/manifests/</code> and adding one line to the
+            composition root, <code>lib/plugins/index.ts</code>; the shell itself
+            names no plugin.
           </p>
 
           <h2 className="doc-h" id="timeline">
