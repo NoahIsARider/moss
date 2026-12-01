@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, type FormEvent } from "react";
-import Link from "next/link";
+import NextLink from "next/link";
 import {
   CommunityShell,
   Header,
@@ -10,15 +10,48 @@ import { HomeView, FeedList, ThreadList } from "../components/ui/Views";
 import { DemoSidebar, DemoPostActions, people } from "./DemoSocial";
 import { Avatar } from "../components/ui/Avatar";
 import { AvatarOptions } from "../components/ui/AvatarPicker";
-import { BackgroundPicker } from "../components/ui/Backgrounds";
+import { newYorkBackgrounds } from "../lib/backgrounds";
+import { BackgroundPicker, Scenery } from "../components/ui/Backgrounds";
 import { CodeExplorer } from "../components/code/CodeExplorer";
 import { asset } from "../lib/assets";
 import { demoFeed, demoRepos, demoThreads, demoChat } from "./data";
+import Link, { SkinPath } from "../components/ui/SkinLink";
 import { skinById, type SkinId } from "../lib/skins";
 import type { FeedItem } from "../lib/types";
 const site = {
   title: "moss",
   repositoryUrl: "https://github.com/NoahIsARider/moss",
+};
+const newYorkAvatarNames = [
+  "Amber curls",
+  "Burgundy bob",
+  "Golden hoops",
+  "Ginger freckles",
+  "Silver frames",
+  "Midnight waves",
+  "Navy scarf",
+  "Round glasses",
+  "Tweed cap",
+  "Lavender crop",
+  "Silver bun",
+  "Burgundy turban",
+  "Auburn curls",
+  "Braids & glasses",
+  "Navy knit",
+  "Patchwork curls",
+  "Low ponytail",
+  "Golden afro",
+  "Silver ponytail",
+  "Green cardigan",
+  "Teal crop",
+  "Soft waves",
+  "Orange hoodie",
+  "Olive scarf",
+];
+const newYorkScenery = {
+  choices: newYorkBackgrounds,
+  storageKey: "moss-new-york-background",
+  initial: newYorkBackgrounds[0],
 };
 export function DemoPage({
   route,
@@ -32,22 +65,31 @@ export function DemoPage({
     <div className={"skin " + theme.className}>
       {skin === "everyday" && route === "" && (
         <p className="skin-invite">
-          <span>June at moss</span>
-          <Link href="/pride">Step into the neon room →</Link>
+          <span>Rooms at moss</span>
+          <NextLink href="/new-york">New York, after hours →</NextLink>
+          <NextLink href="/pride">Step into the neon room →</NextLink>
         </p>
       )}
-      {skin === "pride" && (
+      {skin !== "everyday" && (
         <p className="skin-invite">
           <span>{theme.name}</span>
           <span className="skin-invite-note">{theme.tagline}</span>
-          <Link href="/">Back to the everyday shell →</Link>
+          <NextLink href="/">Back to the everyday shell →</NextLink>
         </p>
       )}
-      <DemoPageBody route={route} />
+      <SkinPath.Provider value={skin === "everyday" ? "" : "/" + skin}>
+        {skin === "new-york" ? (
+          <Scenery.Provider value={newYorkScenery}>
+            <DemoPageBody route={route} skin={skin} />
+          </Scenery.Provider>
+        ) : (
+          <DemoPageBody route={route} skin={skin} />
+        )}
+      </SkinPath.Provider>
     </div>
   );
 }
-function DemoPageBody({ route }: { route: string }) {
+function DemoPageBody({ route, skin }: { route: string; skin: SkinId }) {
   const [posts, setPosts] = useState<FeedItem[]>([]);
   const [message, setMessage] = useState("");
   const [chat, setChat] = useState(demoChat);
@@ -76,7 +118,20 @@ function DemoPageBody({ route }: { route: string }) {
   const shell = (children: React.ReactNode) => (
     <CommunityShell
       site={site}
-      aside={<DemoSidebar following={following} onFollow={follow} />}
+      aside={
+        <DemoSidebar
+          following={following}
+          onFollow={follow}
+          art={
+            skin === "new-york"
+              ? {
+                  src: newYorkBackgrounds[0].src,
+                  alt: "Friends beneath the amber lamps of a New York pub",
+                }
+              : undefined
+          }
+        />
+      }
     >
       {children}
     </CommunityShell>
@@ -177,13 +232,7 @@ function DemoPageBody({ route }: { route: string }) {
       <>
         <Header site={site} code />
         <main id="main">
-          <CodeExplorer
-            repos={demoRepos.map((repo) => ({
-              ...repo,
-              url: asset(repo.url + "/"),
-            }))}
-            configured
-          />
+          <CodeExplorer repos={demoRepos} configured />
         </main>
         <Footer {...site} />
       </>
@@ -350,7 +399,25 @@ function DemoPageBody({ route }: { route: string }) {
           <p>Same neighborhood feeling. A different little view.</p>
         </div>
         <div className="mint-page">
-          <BackgroundPicker />
+          {skin !== "pride" ? (
+            <BackgroundPicker />
+          ) : (
+            <div className="skin-scene-preview">
+              <img
+                src={asset("/assets/img/background-pride-rooftop.webp")}
+                alt={skinById(skin).name}
+                width={1920}
+                height={640}
+              />
+              <p>{skinById(skin).tagline}</p>
+              <Link href="/">Back to this room →</Link>
+              <p>
+                <NextLink href="/appearance">
+                  Choose an everyday scene →
+                </NextLink>
+              </p>
+            </div>
+          )}
         </div>
       </>,
     );
@@ -359,7 +426,13 @@ function DemoPageBody({ route }: { route: string }) {
       <>
         <div className="view-heading">
           <h1>A face for your corner</h1>
-          <p>Thirty-two hand-drawn neighbors.</p>
+          <p>
+            {skin === "new-york"
+              ? "Twenty-four neighbors in the warm light of the city."
+              : skin === "pride"
+                ? "Twenty-four hand-drawn neighbors."
+                : "Thirty-two hand-drawn neighbors."}
+          </p>
         </div>
         <form
           className="mint-page"
@@ -377,7 +450,12 @@ function DemoPageBody({ route }: { route: string }) {
             }
           }}
         >
-          <AvatarOptions key={avatar} selected={avatar} />
+          <AvatarOptions
+            key={avatar}
+            selected={avatar % (skin === "everyday" ? 32 : 24)}
+            count={skin === "everyday" ? 32 : 24}
+            names={skin === "new-york" ? newYorkAvatarNames : undefined}
+          />
           <button type="submit">Save demo avatar</button>
           <p role="status">{message}</p>
         </form>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/SkinLink";
 import { PostActions } from "@/components/social/Actions";
 import { HomeHero } from "./Backgrounds";
 import type { ReactNode } from "react";

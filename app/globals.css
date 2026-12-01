@@ -1382,7 +1382,7 @@ code {
     width: 20px;
     height: 20px;
   }
-  .side-nav a[href="/docs"] {
+  .side-nav a:is([href$="/docs"], [href$="/docs/"]) {
     display: none;
   }
   .community-main {
@@ -1734,10 +1734,10 @@ code {
   margin-bottom: 17px;
 }
 @media (max-width: 760px) {
-  .side-nav a[href="/explore"],
-  .side-nav a[href="/notifications"],
-  .side-nav a[href="/bookmarks"],
-  .side-nav a[href="/code"] {
+  .side-nav a:is([href$="/explore"], [href$="/explore/"]),
+  .side-nav a:is([href$="/notifications"], [href$="/notifications/"]),
+  .side-nav a:is([href$="/bookmarks"], [href$="/bookmarks/"]),
+  .side-nav a:is([href$="/code"], [href$="/code/"]) {
     display: none;
   }
   .side-nav > a:not(.brand) {
@@ -1896,9 +1896,21 @@ code {
   min-height: 100vh;
   color: var(--text);
   background:
-    radial-gradient(1100px 520px at 8% -12%, rgba(255, 90, 216, 0.24), transparent 62%),
-    radial-gradient(900px 460px at 92% 2%, rgba(87, 242, 255, 0.18), transparent 60%),
-    radial-gradient(760px 620px at 50% 118%, rgba(150, 92, 255, 0.2), transparent 66%),
+    radial-gradient(
+      1100px 520px at 8% -12%,
+      rgba(255, 90, 216, 0.24),
+      transparent 62%
+    ),
+    radial-gradient(
+      900px 460px at 92% 2%,
+      rgba(87, 242, 255, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      760px 620px at 50% 118%,
+      rgba(150, 92, 255, 0.2),
+      transparent 66%
+    ),
     var(--base);
 }
 /* The one place the palette is literal: a rainbow hairline across the top. */
@@ -1909,7 +1921,13 @@ code {
   height: 3px;
   background: linear-gradient(
     90deg,
-    #ff3d81, #ff9a3d, #ffe14d, #4dff8f, #4dc9ff, #a06bff, #ff3d81
+    #ff3d81,
+    #ff9a3d,
+    #ffe14d,
+    #4dff8f,
+    #4dc9ff,
+    #a06bff,
+    #ff3d81
   );
   z-index: 6;
 }
@@ -1951,7 +1969,8 @@ code {
    on paper it darkens and on night it would vanish. Light it up instead. */
 .skin-pride .brand img {
   mix-blend-mode: normal;
-  filter: brightness(2.9) saturate(1.6) drop-shadow(0 0 14px rgba(87, 242, 255, 0.5));
+  filter: brightness(2.9) saturate(1.6)
+    drop-shadow(0 0 14px rgba(87, 242, 255, 0.5));
 }
 
 .skin-pride .button,
@@ -2015,7 +2034,11 @@ code {
 .skin-pride .feed-tabs button,
 .skin-pride .repo-controls select,
 .skin-pride .mint-form select {
-  background: linear-gradient(180deg, rgba(40, 22, 64, 0.9), rgba(21, 11, 35, 0.94));
+  background: linear-gradient(
+    180deg,
+    rgba(40, 22, 64, 0.9),
+    rgba(21, 11, 35, 0.94)
+  );
   border-color: var(--line);
   color: var(--text);
 }
@@ -2102,4 +2125,173 @@ code {
 }
 .skin-pride .skin-invite a {
   color: var(--iris);
+}
+
+/* New York: the same shell, under the amber lamps of a neighborhood bar. */
+.skin-new-york {
+  color-scheme: dark;
+  --base: #1d211c;
+  --surface: #272d25;
+  --overlay: #32392e;
+  --text: #f6ebd8;
+  --subtle: #c5b99e;
+  --moss: #f6b766;
+  --iris: #bed39e;
+  --line: #49513f;
+  --love: #ed9c97;
+  --code-bg: #181d17;
+  --field: #879575;
+  --avatar-sheet-0: url("/assets/img/new-york-avatars.webp");
+  --avatar-sheet-1: url("/assets/img/new-york-avatars-2.webp");
+  --avatar-sheet-2: url("/assets/img/new-york-avatars-3.webp");
+  --avatar-sheet-3: url("/assets/img/new-york-avatars-3.webp");
+  min-height: 100vh;
+  background: var(--base);
+  color: var(--text);
+}
+.skin-new-york .site-header,
+.skin-new-york .top-nav,
+.skin-new-york .side-nav,
+.skin-new-york .site-footer,
+.skin-new-york .site-footer > div {
+  background: var(--base);
+  border-color: var(--line);
+}
+.skin-new-york .brand img {
+  mix-blend-mode: normal;
+  filter: brightness(2) sepia(0.4);
+}
+.skin-new-york .button,
+.skin-new-york button[type="submit"] {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: #26261b;
+}
+.skin-new-york .button:hover,
+.skin-new-york button[type="submit"]:hover {
+  background: #ffca85;
+}
+.skin-new-york .button.secondary {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text);
+}
+.skin-new-york .side-nav .compose-link {
+  color: #26261b !important;
+}
+.skin-new-york .home-hero {
+  border-color: var(--line);
+}
+/* An instant-photo paper edge, while keeping the familiar Moss welcome card. */
+.skin-new-york .hero-note {
+  background: #f6ebd8;
+  color: #303729;
+  border: 9px solid #fffaed;
+  border-bottom-width: 24px;
+  border-radius: 2px;
+  box-shadow: 5px 9px 0 #1119;
+}
+.skin-new-york .hero-note h1,
+.skin-new-york .hero-note p {
+  color: #303729;
+}
+.skin-new-york .hero-note .eyebrow {
+  color: #7b3d28;
+}
+.skin-new-york .hero-note .button {
+  background: #7a332f;
+  color: #fff4e1;
+  border-color: #7a332f;
+}
+.skin-new-york .hero-note .button.secondary {
+  background: transparent;
+  color: #4b533d;
+  border-color: #a69a7e;
+}
+.skin-new-york .change-scene {
+  background: #252c23;
+  color: var(--text);
+  border-color: var(--line);
+}
+.skin-new-york .content-panel,
+.skin-new-york .forge-results,
+.skin-new-york .chat-log,
+.skin-new-york .background-choice,
+.skin-new-york .people-search,
+.skin-new-york .file-picker,
+.skin-new-york .feed-tabs button,
+.skin-new-york .repo-controls select,
+.skin-new-york .mint-form select {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+}
+.skin-new-york input,
+.skin-new-york textarea,
+.skin-new-york select {
+  background: #20261e;
+  color: var(--text);
+  border-color: #7a806c;
+}
+.skin-new-york input::placeholder,
+.skin-new-york textarea::placeholder {
+  color: var(--subtle);
+}
+.skin-new-york .feed-tabs button[aria-selected="true"],
+.skin-new-york .feed-tabs button.selected {
+  background: var(--overlay);
+  color: var(--moss);
+}
+.skin-new-york .notice.error {
+  background: #512d2a;
+  color: #ffd9cf;
+}
+.skin-new-york .skin-invite {
+  background: #30382c;
+}
+.skin-new-york .background-choice {
+  border-radius: 2px;
+  padding: 8px 8px 18px;
+  background: #f6ebd8;
+  color: #303729;
+}
+.skin-new-york .background-choice small {
+  color: #5c624f;
+}
+.skin-new-york .background-choice.selected {
+  outline: 2px solid var(--moss);
+  outline-offset: 3px;
+}
+.skin-new-york ::selection {
+  background: #8e453a;
+  color: #fff4df;
+}
+.skin-scene-preview img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  .skin-new-york .hero-note {
+    border-width: 6px;
+    border-bottom-width: 16px;
+  }
+}
+
+.skin-new-york .post-content p {
+  color: var(--text);
+}
+.skin-new-york .panel,
+.skin-new-york .notice,
+.skin-new-york .profile-banner,
+.skin-new-york .empty-emblem {
+  background: var(--overlay);
+}
+.skin-new-york .side-nav > a[aria-current="page"] {
+  background: var(--overlay);
+  color: var(--moss);
+}
+.skin-new-york .background-choice b {
+  background: #7a332f;
+  color: #fff4df;
 }

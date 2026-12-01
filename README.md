@@ -81,7 +81,7 @@ Visit `/appearance` to choose Rooftop evenings, Around the corner, The long way 
 A skin is a wrapper class plus a palette. It is the whole mechanism: no
 component asks which skin is on.
 
-- `lib/skins.ts` indexes the skins (everyday, and June's neon room).
+- `lib/skins.ts` indexes the skins (Everyday, June's neon room, and New York — after hours).
 - `app/globals.css` holds the token override per skin, the surfaces that
   hard-code white, and the scene and portrait assets as CSS variables
   (`--avatar-sheet-0..3`), so `Avatar` resolves the right sheet without a prop.
@@ -92,6 +92,25 @@ The June skin switches the warm ivory palette for a neon one, swaps in twenty
 four pride portraits and two new scenes, and is reachable at `/pride/` in the
 showcase. The everyday skin stays the default; the home page carries one slim
 strip linking to the preview, and the preview links back.
+
+New York — after hours is available at `/new-york/` in the same Pages showcase.
+It adds three original New York night scenes (pub, rooftop, and diner), twenty-four
+portraits in three sprite sheets, amber accents, bottle-green surfaces and an
+instant-photo paper edge on the welcome card. The artwork keeps the original
+Moss ink contours and flat cartoon rendering. The homepage links to both skins.
+
+Every showcase route is exported beneath each skin, including `/new-york/appearance/`
+and `/new-york/avatars/`. `SkinPath` carries local navigation through the selected
+room; production defaults to ordinary links. The shared `Scenery` provider supplies
+the New York collection to the existing hero and background picker, saving its choice
+under `moss-new-york-background` independently of the everyday scene preference.
+No production content, store, or authentication is duplicated.
+
+After building and serving the showcase, run `node scripts/verify-skins.mjs` to check
+Pages links, scene/avatar persistence, skin navigation, and desktop/mobile layout.
+This check uses locally installed Chrome and saves screenshots to `.shots/`.
+See [New York asset notes](docs/design/new-york-assets.md) for generation references
+and the six final asset paths.
 
 The source art is sliced by `tools/build-pride-assets.py`: it finds each disc
 in the artist's portrait sheets (ignoring the sparkles drawn outside them),

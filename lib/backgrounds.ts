@@ -30,3 +30,24 @@ export function defaultBackground() {
     backgrounds[0]
   );
 }
+
+export const newYorkBackgrounds = [
+  {
+    id: "pub",
+    name: "The usual booth",
+    description: "Amber lamps, familiar faces, one more story.",
+    src: "/assets/img/background-new-york-pub.webp",
+  },
+  {
+    id: "rooftop",
+    name: "Above the city",
+    description: "String lights, rooftop plants, and the midnight skyline.",
+    src: "/assets/img/background-new-york-rooftop.webp",
+  },
+  {
+    id: "diner",
+    name: "One more coffee",
+    description: "A late-night diner, a record shop, and rain on the sidewalk.",
+    src: "/assets/img/background-new-york-diner.webp",
+  },
+];

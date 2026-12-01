@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/ui/SkinLink";
 import { useMemo, useState } from "react";
 import type { Repo } from "@/lib/types";
 import { Icon } from "@/components/ui/Icon";
@@ -101,9 +101,9 @@ export function CodeExplorer({
             <Icon name="repo" />
             <div className="repo-info">
               <h2>
-                <a href={repo.url}>
+                <Link href={repo.url}>
                   {repo.owner} <span>/</span> {repo.name}
-                </a>
+                </Link>
               </h2>
               <p>{repo.description}</p>
               <div className="repo-metadata">
@@ -133,13 +133,13 @@ export function CodeExplorer({
                 </time>
               </div>
             </div>
-            <a
+            <Link
               className="repo-open"
               href={repo.url}
               aria-label={`Open ${repo.owner}/${repo.name}`}
             >
               <Icon name="arrow" size={19} />
-            </a>
+            </Link>
           </article>
         ))}
         {!filtered.length && (

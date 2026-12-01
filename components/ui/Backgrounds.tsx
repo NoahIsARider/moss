@@ -1,31 +1,44 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import { backgrounds, defaultBackground } from "@/lib/backgrounds";
 import { asset } from "@/lib/assets";
-import Link from "next/link";
-function read() {
+import Link from "@/components/ui/SkinLink";
+const everyday = {
+  choices: backgrounds,
+  storageKey: "moss-background",
+  initial: defaultBackground(),
+};
+export const Scenery = createContext(everyday);
+function read(collection: typeof everyday) {
   try {
     return (
-      backgrounds.find(
-        (b) => b.id === localStorage.getItem("moss-background"),
-      ) || defaultBackground()
+      collection.choices.find(
+        (b) => b.id === localStorage.getItem(collection.storageKey),
+      ) || collection.initial
     );
   } catch {
-    return defaultBackground();
+    return collection.initial;
   }
 }
 export function HomeHero({ children }: { children: ReactNode }) {
-  const [background, setBackground] = useState(defaultBackground);
+  const collection = useContext(Scenery);
+  const [background, setBackground] = useState(collection.initial);
   useEffect(() => {
-    setBackground(read());
-    const update = () => setBackground(read());
+    setBackground(read(collection));
+    const update = () => setBackground(read(collection));
     addEventListener("storage", update);
     addEventListener("moss-appearance", update);
     return () => {
       removeEventListener("storage", update);
       removeEventListener("moss-appearance", update);
     };
-  }, []);
+  }, [collection]);
   return (
     <section
       className="home-hero"
@@ -40,14 +53,15 @@ export function HomeHero({ children }: { children: ReactNode }) {
   );
 }
 export function BackgroundPicker() {
-  const [selected, setSelected] = useState(defaultBackground);
+  const collection = useContext(Scenery);
+  const [selected, setSelected] = useState(collection.initial);
   const [status, setStatus] = useState("");
-  useEffect(() => setSelected(read()), []);
+  useEffect(() => setSelected(read(collection)), [collection]);
   function choose(id: string) {
-    const bg = backgrounds.find((b) => b.id === id)!;
+    const bg = collection.choices.find((b) => b.id === id)!;
     setSelected(bg);
     try {
-      localStorage.setItem("moss-background", id);
+      localStorage.setItem(collection.storageKey, id);
       dispatchEvent(new Event("moss-appearance"));
       setStatus("Your scenery is saved for this browser.");
     } catch {
@@ -59,7 +73,7 @@ export function BackgroundPicker() {
   return (
     <>
       <div className="background-grid">
-        {backgrounds.map((bg) => (
+        {collection.choices.map((bg) => (
           <button
             key={bg.id}
             type="button"

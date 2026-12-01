@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/SkinLink";
 import type { ReactNode } from "react";
 import { Brand, Navigation } from "./Navigation";
 import { Icon } from "@/components/ui/Icon";
@@ -59,18 +59,20 @@ export function Neighborhood({
   title = "moss",
   children,
   search,
+  art,
 }: {
   title?: string;
   children?: ReactNode;
   search?: ReactNode;
+  art?: { src: string; alt: string };
 }) {
   return (
     <aside className="neighborhood">
       {search}
       <img
         className="neighborhood-art"
-        src={asset("/assets/img/neighborhood.webp")}
-        alt="Neighbors sharing zines and tending a rooftop garden"
+        src={asset(art?.src || "/assets/img/neighborhood.webp")}
+        alt={art?.alt || "Neighbors sharing zines and tending a rooftop garden"}
         width={600}
         height={200}
       />

@@ -28,6 +28,12 @@ for (const file of [
   "pride-avatars.webp",
   "pride-avatars-2.webp",
   "pride-avatars-3.webp",
+  "background-new-york-pub.webp",
+  "new-york-avatars.webp",
+  "new-york-avatars-2.webp",
+  "new-york-avatars-3.webp",
+  "background-new-york-rooftop.webp",
+  "background-new-york-diner.webp",
   "neighborhood.webp",
 ])
   await fs.copyFile(

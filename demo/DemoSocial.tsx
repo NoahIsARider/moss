@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, type FormEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/SkinLink";
 import { Neighborhood } from "../components/shell/CommunityShell";
 import { Avatar } from "../components/ui/Avatar";
 import { Icon } from "../components/ui/Icon";
@@ -15,13 +15,16 @@ export const people = [
 export function DemoSidebar({
   following,
   onFollow,
+  art,
 }: {
   following: string[];
   onFollow: (handle: string) => void;
+  art?: { src: string; alt: string };
 }) {
   const [query, setQuery] = useState("");
   return (
     <Neighborhood
+      art={art}
       search={
         <label className="search-field">
           <Icon name="search" size={18} />

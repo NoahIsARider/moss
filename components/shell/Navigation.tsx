@@ -1,5 +1,6 @@
 "use client";
-import Link from "next/link";
+import Link, { SkinPath } from "@/components/ui/SkinLink";
+import { useContext } from "react";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
 import { Avatar } from "@/components/ui/Avatar";
@@ -37,14 +38,21 @@ export function Navigation({
 }) {
   const raw = usePathname();
   const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
-  const path = raw.startsWith(base) ? raw.slice(base.length) || "/" : raw;
+  const skinPath = useContext(SkinPath);
+  const local = raw.startsWith(base) ? raw.slice(base.length) || "/" : raw;
+  const path =
+    skinPath && local.startsWith(skinPath)
+      ? local.slice(skinPath.length) || "/"
+      : local;
   // One list: the shell's own links and every registered plugin's links in
   // shelf order. Which plugins are on comes from the server render, so the
   // browser never has to read MOSS_PLUGINS (it cannot see it).
   const entries = navEntries(mode).filter(
     (entry) => !entry.plugin || enabled.includes(entry.plugin),
   );
-  const compose = composeOffers().find((offer) => enabled.includes(offer.plugin));
+  const compose = composeOffers().find((offer) =>
+    enabled.includes(offer.plugin),
+  );
   return (
     <nav
       aria-label={mode === "side" ? "Community navigation" : "Main navigation"}
