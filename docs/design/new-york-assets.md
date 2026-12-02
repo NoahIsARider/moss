@@ -47,7 +47,7 @@ no labels, and all heads inside the circles. Source sheets are 2:1.
 ## Final self-hosted files
 
 All paths below are relative to the repository root. Scenery is 1920 × 640;
-sprite sheets are 1200 × 600 with eight 300px circular alpha cells each.
+sprite sheets are 1200 × 600 with eight 300px cells each, circularly clipped by Avatar CSS.
 Each source cell's 6% outer paper margin was cropped before resampling and an
 antialiased circular mask was applied; no artwork was repainted in processing.
 
@@ -62,3 +62,15 @@ The fourth CSS sprite slot repeats the third sheet so existing deterministic
 32-slot handle assignments remain valid. The New York picker exposes exactly
 24 distinct portraits. Polaroid paper framing is CSS; the generated artwork
 retains Moss's original cartoon medium.
+
+
+## December 2 edge repair
+
+The generated sheets retained cream paper around several discs. The outer paper
+was filled with each portrait's own sampled background color using
+`tools/fill-avatar-rims.py`, following the requested color-fill method. This is
+pixel processing, with no new image generation or changes to the drawing style.
+The same repair was applied to Everyday and Pride sheets. The final sprites are
+opaque lossless WebP; `Avatar` supplies the circular clipping at every size.
+Protected interior pixels are identical to the previous decoded assets. The
+script skips sheets whose top rims are already filled.
