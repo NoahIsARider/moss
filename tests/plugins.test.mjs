@@ -19,7 +19,8 @@ async function loadPlugins() {
     "lib/plugins/manifests/timeline.ts",
     "lib/plugins/manifests/forge.ts",
     "lib/plugins/manifests/chat.ts",
-    "lib/plugins/manifests/commons.ts"
+    "lib/plugins/manifests/commons.ts",
+    "lib/plugins/manifests/postcard-press.ts"
   ];
   const loaded = {};
   for (const file of files) {
@@ -43,7 +44,8 @@ async function loadPlugins() {
     const mod = await import(pathToFileURL(loaded[id]).href);
     manifests[id] = Object.values(mod)[0];
   }
-  return { contract, registry, manifests };
+  const postcard = await import(pathToFileURL(loaded["postcard-press"]).href);
+  return { contract, registry, manifests, postcard: postcard.postcardPressPlugin };
 }
 
 async function registryWith(enabledIds) {
@@ -180,4 +182,17 @@ test("top navigation only carries links that ask for it", async () => {
     );
   }
   assert.ok(registry.navLinks("side").length >= registry.navLinks("top").length);
+});
+
+
+test("Postcard Press is exposed only when independently enabled", async () => {
+  const { registry, postcard } = await loadPlugins();
+  const disabled = registry.createRegistry({ enabledIds: ["commons"] });
+  const enabled = registry.createRegistry({ enabledIds: ["postcard-press"] });
+  disabled.register(postcard);
+  enabled.register(postcard);
+  assert.equal(disabled.pluginFor("/postcard-press"), undefined);
+  assert.deepEqual(disabled.navLinks("side"), []);
+  assert.equal(enabled.pluginFor("/postcard-press"), postcard);
+  assert.equal(enabled.navLinks("side")[0].href, "/postcard-press");
 });
