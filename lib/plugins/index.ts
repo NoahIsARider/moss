@@ -5,6 +5,7 @@ import type { ServiceGroup } from "./registry";
 import { chatPlugin } from "./manifests/chat";
 import { commonsPlugin } from "./manifests/commons";
 import { forgePlugin } from "./manifests/forge";
+import { postcardPressPlugin } from "./manifests/postcard-press";
 import { timelinePlugin } from "./manifests/timeline";
 import {
   shellFederation,
@@ -38,7 +39,7 @@ function enabledIdsFromEnv(): string[] {
 }
 
 export const registry = createRegistry({ enabledIds: enabledIdsFromEnv() });
-registry.registerAll([timelinePlugin, forgePlugin, chatPlugin, commonsPlugin]);
+registry.registerAll([timelinePlugin, forgePlugin, chatPlugin, commonsPlugin, postcardPressPlugin]);
 
 // The shell validates its own links once, at import. A link with no route is a
 // dead link, and it should fail the build rather than wait for a user to find it.

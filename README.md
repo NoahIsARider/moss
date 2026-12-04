@@ -158,6 +158,21 @@ Nothing in the core names a plugin. The navigation, the sidebar service list, `/
 Style: microkernel — a fixed core with an open shelf of plugins.
 Drivers: services come and go per instance, while the shell, account and federation must not.
 Given up: cross-plugin composition (a plugin cannot render inside another) and per-plugin data isolation, since all plugins share one store.
+### Example plugin · Postcard Press
+
+Postcard Press offers rotating writing prompts. Write a short note and download
+it as Markdown. Drafts live in the page and require no account or persistence.
+
+```sh
+MOSS_PLUGINS=timeline,forge,chat,commons,postcard-press npm run dev
+```
+
+Open `/postcard-press`. For a development example, start with the
+[manifest](lib/plugins/manifests/postcard-press.ts), then follow the
+[route](app/postcard-press/page.tsx) to its client-side editor. The manifest
+adds the shelf link and API entry. The route checks whether it is enabled,
+and the editor handles prompts and downloads without a server action.
+
 Boundaries: only lib/plugins/index.ts names a plugin; the core imports the contract and the registry, never a manifest.
 Re-evaluate if: plugins need separate data stores or independent deployment.
 ```
