@@ -4,13 +4,19 @@ import crypto from "node:crypto";
 import { WebSocketServer } from "ws";
 
 const port = Number(process.env.CHAT_BRIDGE_PORT ?? 8787);
-const file = path.join(process.cwd(), ".data", "moss.json");
+const sqlite = process.env.MOSS_STORE_BACKEND === "sqlite";
+const dataDir = path.resolve(process.env.MOSS_DATA_DIR || path.join(process.cwd(), ".data"));
+const file = path.join(dataDir, sqlite ? "moss.sqlite" : "moss.json");
 
 let lastTimestamp = new Date().toISOString();
 const seen = new Set();
 let writing = Promise.resolve();
 
 async function readStore() {
+  if (sqlite) {
+    const { readSQLite } = await import("./sqlite-store.mjs");
+    return readSQLite(file) ?? { chat: [] };
+  }
   const raw = await fs.readFile(file, "utf8");
   return JSON.parse(raw);
 }
@@ -19,6 +25,20 @@ async function writeStore(store) {
   const tmp = `${file}.${process.pid}.tmp`;
   await fs.writeFile(tmp, JSON.stringify(store, null, 2), "utf8");
   await fs.rename(tmp, file);
+}
+
+async function appendChat(created) {
+  const append = (store) => {
+    store.chat.push(created);
+    if (store.chat.length > 500) store.chat = store.chat.slice(-500);
+  };
+  if (sqlite) {
+    const { updateSQLite } = await import("./sqlite-store.mjs");
+    return updateSQLite(file, () => { throw new Error("Initialize the store through moss"); }, append);
+  }
+  const store = await readStore();
+  append(store);
+  await writeStore(store);
 }
 
 function cleanHandle(value) {
@@ -62,7 +82,6 @@ server.on("connection", async (socket, request) => {
     }
 
     writing = writing.then(async () => {
-      const store = await readStore();
       const created = {
         id: crypto.randomUUID(),
         author: `@${handle}`,
@@ -70,9 +89,7 @@ server.on("connection", async (socket, request) => {
         createdAt: new Date().toISOString(),
         transport: "moss"
       };
-      store.chat.push(created);
-      if (store.chat.length > 500) store.chat = store.chat.slice(-500);
-      await writeStore(store);
+      await appendChat(created);
       seen.add(created.id);
       broadcast(created);
     }).catch(() => undefined);
