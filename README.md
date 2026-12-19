@@ -189,3 +189,29 @@ npm run build:demo
 Store tests cover empty-start isolation, serialized updates, preservation of existing records and corrupt-data handling. Browser checks cover real signup/sign-in, posts, discussions/replies, chat, avatar persistence, scenery, repository controls and mobile overflow. Browser test records belong in an isolated MOSS_DATA_DIR, never the public demo.
 
 The application and deployment files are ISC licensed. DM Sans is self-hosted; retain font license notices when redistributing. Generated illustrations and portrait assets ship with the template and can be replaced.
+
+### Optional SQLite store
+
+Set `MOSS_STORE_BACKEND=sqlite` for both the web app and chat bridge to
+store data in `moss.sqlite` under `MOSS_DATA_DIR`. SQLite requires Node
+22.16 or newer. The database keeps the existing community document shape
+and coordinates mutations between processes using SQLite transactions.
+
+For an existing site, stop the web app and bridge, then run these
+commands with the matching data directory before enabling the setting.
+
+```sh
+node server/store-tool.mjs import .data/moss.json .data/moss.sqlite
+node server/store-tool.mjs check .data/moss.sqlite
+```
+
+Import keeps the source JSON and refuses to replace an initialized SQLite
+store. To return to JSON with changes made after migration, stop both
+services and export a new file before switching the backend.
+
+```sh
+node server/store-tool.mjs export .data/moss.sqlite .data/moss-rollback.json
+```
+
+Keep the prior JSON as a backup and put the export at `.data/moss.json`
+before restarting. Export refuses to overwrite existing files.
